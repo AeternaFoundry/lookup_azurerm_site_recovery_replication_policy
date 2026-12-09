@@ -5,12 +5,18 @@ Required:
     - name
     - recovery_vault_name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     recovery_vault_name = string
     resource_group_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
